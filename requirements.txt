@@ -1,0 +1,25 @@
+# The evaluate worker. Every package pinned to an exact version, the ones it brings with it included, none younger
+# than two weeks: the core packages and what they bring are the publish worker 2026.48.1's pins; tzdata was uploaded
+# to PyPI on 2026-10-28. It connects to no data source.
+quart==0.23.1
+uvicorn==0.54.0
+asyncpg==0.32.0
+# the time zones' rules for the policy library's days and periods: the slim trixie image has no system tz database
+tzdata==2026.6
+# what they bring with them
+aiofiles==25.1.0
+blinker==1.9.0
+click==8.5.0
+flask==3.1.3
+h11==0.16.0
+h2==4.4.1
+hpack==4.2.0
+hypercorn==0.18.0
+hyperframe==6.1.0
+itsdangerous==2.2.0
+jinja2==3.1.6
+markupsafe==3.0.4
+priority==2.0.0
+typing-extensions==4.16.0
+werkzeug==3.1.9
+wsproto==1.3.2
