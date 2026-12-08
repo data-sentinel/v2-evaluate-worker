@@ -9,7 +9,7 @@ ARG DS_GID=10001
 # Who it is: the defaults only. The services are ds_evaluate_worker_01, _02 and so on, each on the one port the site
 # assigns it (proposed 6801, 6802 and up: architect note 2026-49-63, section 3): it listens on it and shows it.
 ENV DS_SERVICE=ds_evaluate \
-    DS_SERVICE_EXTERNAL_PORT=6800 \
+    DS_SERVICE_EXTERNAL_PORT=6801 \
     PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1
 
@@ -26,9 +26,9 @@ RUN groupadd --gid ${DS_GID} sentinel \
 
 USER ${DS_UID}:${DS_GID}
 
-EXPOSE 6800
+EXPOSE 6801
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-  CMD python -c "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:' + os.environ.get('DS_SERVICE_EXTERNAL_PORT', '6800') + '/health', timeout=4)" || exit 1
+  CMD python -c "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:' + os.environ.get('DS_SERVICE_EXTERNAL_PORT', '6801') + '/health', timeout=4)" || exit 1
 STOPSIGNAL SIGTERM
 
 CMD ["python", "main.py"]
